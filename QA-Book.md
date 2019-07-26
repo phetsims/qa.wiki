@@ -1,3 +1,5 @@
+# QA Book
+
 This is the QA Book. (QA stands for quality assurance.) If you're reading this, you're probably our new QA tester. If so, welcome! If you're not a PhET employee, (1) thank you for reading this, (2) please let us know how you managed to find this obscure corner of GitHub, and (3) feel free to read on and learn how we test our simulations. Just about everything you need to know to test PhET simulations is in this book.
 
 ![Cover Comic](https://github.com/phetsims/QA/blob/master/doc/img/cover-comic.jpg "Funny Comic")
@@ -58,7 +60,7 @@ Thanks to Cornel Stefanache and Constantin Orasanu of MonkeyUser.com for their [
 
 ## Section 1: Hardware & Software
 
-We like to make sure our sims work on most hardware and most software.
+We like to make sure our simulations (sims) work on most hardware and most software.
 
 ### 1.1: Devices
 
@@ -68,14 +70,28 @@ Check out the [Asset Inventory](https://docs.google.com/spreadsheets/d/1XqnlW8DA
 
 For a comprehensive list of operating systems we support, check out the [the PhET Help Center](https://phet.colorado.edu/en/help-center/running-sims). (Open the "What are the System Requirements for running PhET simulations?" details.)
 
+As of 7/12/19 the OS's tested are:
+
+ * iOS 11 and 12
+ * Mac 10.10-10.14
+ * Win 7 and 10
+ * Chrome OS
+
 ### 1.3: Web Browsers
 
 For a comprehensive list of browsers we support, check out the [the PhET Help Center](https://phet.colorado.edu/en/help-center/running-sims). (Open the "What are the System Requirements for running PhET simulations?" details.)
 
+Browsers may include:
+
+ * Chrome
+ * Firefox
+ * Edge
+ * Internet Explorer
+ * Safari
 
 ### 1.4: Updates
 
-Never update a testing device unless the QA team lead asks you to do so.
+Never update a testing device unless the QA team lead asks you to do so. Be especially careful when dealing with devices with older versions of iOS or macOS.
 
 ***
 
@@ -97,11 +113,11 @@ Make sure your availability is accurately reflected in the "PhET Student Employe
 
 ### 2.4: Google Drive
 
-We put all sorts of stuff that you'll need to use on Google Drive. You can post videos that you want to use in your issues to Google Drive.
+We put all sorts of stuff that you'll need to use on Google Drive. You can post videos that you want to use in your issues to Google Drive. It is recomended that any github videos you store in Drive are kept in a separate file so they can be kept track of easily.
 
 ### 2.5: Slack
 
-If you're working, you should be on Slack! Please bother the developers with silly gifs. To do so, type `/giphy hello`. (Replace "hello" with whatever you want a gif of.)
+If you're working, you should be on Slack! Please bother the developers with silly gifs. To do so, type `/giphy hello`. (Replace "hello" with whatever you want a gif of.)  It is also a good idea to check Slack periodically during the week for any updates.
 
 ### 2.6: Zoom
 
@@ -125,14 +141,14 @@ Some repositories contain code for things that aren’t simulations. The followi
 * axon: Axon is sort of like the nerve system. Axon holds code for things related to properties, e.g. the value of a speedometer.
 * babel: Babel holds files of translated strings for HTML5 simulations.
 * blast: Blast holds code for a simple simulation. This simulation only uses code from axon, joist, and scenery. Blast is used to diagnose issues.
-* brand: Brand holds assets for each of the three brands. The brands are 1) PhET, 2) PhET-iO, and 3) Adapted from PhET.
+* brand: Brand holds assets for each of the three brands. The brands are (1) PhET, (2) PhET-iO, and (3) Adapted from PhET.
 * bumper: Bumper holds code for a simulation that is used to test deployment procedures.
 * chains: Chains holds code for a simulation that is used to test string translation tools.
 * chipper: Chipper holds code for tools used to develop and build simulations.
 * dot: Dot is a mathematics library.
 * example-sim: Example Simulation holds code for an example simulation. It is used to show interns and new employees how the simulations are structured.
 * griddle: Griddle is a charting library.
-* joist: Joist holds code for the “framework” of simulations, e.g. the splash screen, home screen, navi- gation bar, about dialog, etc.
+* joist: Joist holds code for the “framework” of simulations, e.g. the splash screen, home screen, navigation bar, about dialog, etc.
 * kite: Kite is a library for 2D shapes.
 * mobius: Mobius is a library for 3D shapes.
 * nitroglycerin: Nitroglycerin holds code for chemistry-related things.
@@ -262,9 +278,11 @@ blah
 * Always remember to link the QA issue!
 * It is courteous to use screenshots or gifs in the “Visuals” section of the bug report. For Windows,
 [ScreenToGif](https://www.screentogif.com/) is recommended. For macOS, [Kap](https://getkap.co/) is recommended.
+* Sometimes you'll need to record a video since GitHub only allows gifs that are smaller than 10 megabytes. You can upload a video to your CU Google Drive and then post a link to the video in the GitHub issue.
 * The troubleshooting information for a simulation comes from the “Report a Problem” link in the
 simulation.
 * If your issue is related to another issue, link the related issue.
+* If there is a console available, check for errors and include them in the Problem Description. Opening the Console The console is a workspace which shows and allows access to the internal workings of a webpage. It is used often in testing to make sure that the sim is doing what it should be. To access the console, right click and click on the option which says Inspect, or Inspect Element. Then click the console button. The hotkey for Mac is Command+Option+i and for Windows is Control+Shift+i.
 
 #### A List of Labels and Their Descriptions
 
@@ -280,6 +298,8 @@ simulation.
 * phet-io:studio - For issues related to studio in PhET-iO branded sims.
 * phet-io:record-and-playback - For issues relating to record and playback in PhET-iO simulations.
 * phet-io:save-and-load - For issues related to state wrappers and launching from proxies in PhET-iO branded simulations.
+* status:ready-for-qa - For issues ready to be confirmed by QA and then closed. (We're done with this issue, please confirm that it is fixed.)
+* status:ready-for-review - For issues that need to be looked over and reassigned to the developer. (We're not necessarily done with this issues, we just need some QA feedback.)
 * type:automated-testing - For automated testing issues.
 * type:bug - For bugs.
 * type:duplicate - For duplicate issues.
@@ -301,26 +321,37 @@ Development testing is whatever the developer wants it to be. Generally speaking
 
 When a simulation needs to be tested, a developer will open an issue in the QA repository and they should use [the template for development tests](https://github.com/phetsims/QA/blob/master/issue-templates/dev-test-template.md). The template should specify what exactly needs to be tested. The steps you need to follow and the platforms you need to test for a development test can be found in the template. There should be a link to the simulation in the issue, but if there isn’t, then you can find it [here](https://phet-dev.colorado.edu/html/).
 
+If the developer has issues they want tested they will either use the labels `status:ready-for-qa` or `status:ready-for-review`. If it is ready for QA then close the issue if fixed. If ready for review then leave open and assign back to the developer.
+
 Here's a list of platforms we like to do development tests on:
 
 * macOS + Safari
-* macOS + Firefox
 * macOS + Chrome
 * Windows + Microsoft Edge
 * Windows + Firefox
 * Windows + Chrome
+* iOS + Safari
+* Chrome OS
 
-### 4.2: Release Candidate (RC) Testing ###
+It is also often a good idea to make sure the sim loads and doesn't break on Internet Explorer.
+
+#### Note on WebGL
+
+WebGL may not run on certain platforms and browsers, such as Chrome on old versions of macOS.
+
+### 4.2: Release Candidate (RC) Testing
 
 Release candidate testing is more thorough than development testing because the simulation being tested is a “release candidate.” Theoretically, major issues with the simulation will have been fixed by the time it undergoes an RC test.
 
-When a simulation needs to be tested, a developer will open an issue in the QA repository and they should use [the new template for release candidate tests](https://github.com/phetsims/QA/blob/master/issue-templates/rc-test-template-new.md). There should be a link to the simulation in the issue, but if there isn’t, then you can find it [here](https://phet-dev.colorado.edu/html/). The template should specify what exactly needs to be tested. Here are the steps you need to follow for a release candidate test:
+When a simulation needs to be tested, a developer will open an issue in the QA repository and they should use [the new template for release candidate tests](https://github.com/phetsims/QA/blob/master/issue-templates/rc-test-template.md). There should be a link to the simulation in the issue, but if there isn’t, then you can find it [here](https://phet-dev.colorado.edu/html/). The template should specify what exactly needs to be tested. Here are the steps you need to follow for a release candidate test:
 
 1. Familiarize yourself with the simulation.
-2. If the developer wants you to test previous issues, then test those first.
+2. If the developer wants you to test previous issues, then test those first. They should be marked with `status:ready-for-qa` and, if they are fixed, should be checked off and closed.
 3. Open the testing matrix.
 4. Choose a device and browser combination that hasn’t been tested. Add your initials to indicate that you are testing that platform.
 5. Perform the below tests and fill out the testing matrix.
+6. When you find an issue, see if it was in a previously published version (if it exsists).
+7. On at least one platform, run a fuzz test on the debug version of the rc to look for assertions.
 
 #### Full Screen Test
 
@@ -360,10 +391,22 @@ To do the query parameters test, append the URL with the following query paramet
     * This query parameter puts JavaScript into every string. The page should not redirect.
     * If the simulation does not redirect to another website, the simulation passes this test.
     * If the simulation crashes or fails to load, the simulation still passes this test.
+    
+##### Other Usefull Query Parameters
 
-Multiple query parameters can be used at once. It's as simple as adding an ampersand between query parameters.
+* `?fuzz`: makes random clicks and touches
+* `?profiler`: shows frame rate of the sim
+* `?screens=#`: only shows screens indicated by the number sign
+* `?ea`: enables assertions but doesn't work on rcs
+* `?speed=#`: multiples animation speed by the number
+
+##### Private Query Parameters
+
+Some Query Parameters may only be used by members of the PhET team. The method of viewing them should not be disclosed. See [Private Features for PhET Team Members](https://github.com/phetsims/special-ops/blob/master/doc/phetTeamMember.md) for instructions on how to enable private query parameters.
 
 ##### Syntax for Multiple Query Parameters
+
+Multiple query parameters can be used at once. It's as simple as adding an ampersand between query parameters.
 
 `?queryParameter1&queryParameter2&queryParameter3`
 
@@ -394,37 +437,39 @@ To perform the iFrame test or the XHTML test, simply click the link to the iFram
 
 #### Debug Version
 
-It is a good idea to have the debug version of the rc found [here](https://phet-dev.colorado.edu/html/) running with the querry parameter fuzzMouse enabled.
+Run the debug version of an RC found [here](https://phet-dev.colorado.edu/html/) with the query parameter `?fuzz` to see if errors pop up in the console.
 
 #### Screenshots
+
+When a simulation is about to be published, we have to take screenshots of the simulation that will be used on the website.
 
 ##### Screenshots on Chrome
 
 1. Download Window Resizer.
 2. Download Screenshot Capture.
-3. Window Resizer -> preset 1536x1008
-4. Resize viewport.
-5. Right click Screenshot Capture icon -> options -> make sure capture method is set to capture viewport.
-6. Set up as close as possible the desired screenshot.
-7. Double check that there are enough pixels. Extension should give a warning if it cannot resize properly.
-8. Press `alt + s` (this is the default keyboard shortcut) to take the screenshot.
+3. In Window Resizer set preset to 1536x1008. In Screenshot Capture set "Adjust to actual size" preset.
+4. Resize the viewport.
+5. Right click screenshot capture icon, go to options, and make sure the capture method is set to capture viewport.
+6. Set up the screenshot.
+7. Make sure there are enough pixels. The extension should give a warning if it can't resize properly.
+8. Press `alt + s` (this is the default keyboard shortcut) to take the screenshot. (Make sure the download bar from any previous screenshots is gone.)
 9. Check the image to make sure it has the right dimensions (1536x1008).
 10. Rename screenshots `sim-name-screenshot.png` or `sim-name-screenshot-alt#.png`.
-11. Upload screenshots to GitHub.
+11. Upload the screenshots to GitHub.
 
 ##### Screenshots on Firefox
 
 1. Download ResizeIT.
-2. Download Screenshot Extension (Screen Capture Tool).
-3. ResizeIT -> set dimension to 1548x1089 (maybe?)
-4. Set up screenshot.
-5. Double check that there are enough pixels. Extension should give a warning if it cannot resize properly.
-6. Click on the screenshot extension.
-7. Select capture visible web content.
+2. Download Easy Screenshot.
+3. In ResizeIT set the dimension to 1548x1089.
+4. Set up the screenshot.
+5. Make sure there are enough pixels. The extension should give a warning if it can't resize properly.
+6. Click on the screenshot extension. (Make sure the download bar from any previous screenshots is gone.)
+7. Select "capture visible web content".
 8. Save the screenshot.
-9. Double check dimensions. Dimensions should be (1536x1008).
+9. Check the image to make sure it has the right dimensions (1536x1008).
 10. Rename screenshots `sim-name-screenshot.png` or `sim-name-screenshot-alt#.png`.
-11. Upload screenshots to GitHub.
+11. Upload the screenshots to GitHub.
 
 ### 4.3: PhET-iO Testing
 
@@ -448,8 +493,8 @@ The wrapper index is password protected! The Simulation, Events:colorized, and E
 
 #### Wrapper Index Test
 
-In the Wrapper Index there should be some example code. Copy and paste it into a text editor, save it, and make sure the resulting html file runs properly.
-
+* In the Wrapper Index there should be some example code. Copy and paste it into a text editor, save it, and make sure the resulting html file runs properly.
+* Add ```/lib``` to the end of the wrapper URL. Make sure a file called ```phet-io.js``` is there. If it is, make sure it is minified.
 #### Simulation Wrapper Test
 
 * *What?* This wrapper is the simulation.
@@ -482,9 +527,9 @@ what the issue specifies.
 
 * *What?* This wrapper allows you to record your actions in the simulation.
 * *How?* To test this wrapper, do the following:
-  1. In the URL, replace `&console` with `&localFile`. (If `&console` doesn’t exist, then you should still add `&localFile`.)
-  2. Record your actions in the simulation. (Remember what you did.)
-  3. Open the console.
+  1. Open the console.
+  2. In the URL, replace `&console` with `&localFile`. (If `&console` doesn’t exist, then you should still add `&localFile`.)
+  3. Record your actions in the simulation. (Remember what you did.)
   4. Follow the directions in the console to download a copy of the recording.
   5. View the recording in the Events: Playback wrapper and make sure your actions were recorded accurately.
   6. If a previous recording wrapper exists and is provided, make a recording in that wrapper and test with the current playback method.
@@ -492,7 +537,7 @@ what the issue specifies.
 #### Metacog Recording Testing
   
 * *What?* This test exercises the full recording and playback process used for PhET studies. This includes recording data to and retrieving data from our data back end partner, Metacog.
-* *How?* First, make the recording using the link provided. Check that you are recording to metacog by looking in the console. You should see the following: `Recorder initialized, sending data to: ["metacog"]`. When you are done, press either the back arrow or close the tab. You should be prompted to stay while the process finishes. DO NOT LEAVE! Instead, press cancel and wait for the go-ahead to leave. (Note: Firefox may not show the dialog if you use the back arrow.) Wait for thirty minutes before moving to the next step. Use this [link](http://phettest.colorado.edu/phet-io-website/root/metacog/request-data.html) to retrieve the data. Paste the provided URL into the URL box, the ID into the Application ID (this will not be given in the issue, but you can ask the developer for it), and the email you want to receive the logs in into the email box. Nothing else needs to be entered. If you have the console open when you hit submit you will get an ID number you can use if something goes wrong with the retrieval. The email will take about 20 minutes. Make sure the `.gz` file is uncompressed. Use the playback link in the wrapper index to test the recording. [This](https://github.com/phetsims/phet-io/blob/master/doc/metacog.md) may be helpful.
+* *How?* First, make the recording using the link provided. Check that you are recording to Metacog by looking in the console. You should see the following: `Recorder initialized, sending data to: ["metacog"]`. When you are done, press either the back arrow or close the tab. You should be prompted to stay while the process finishes. Do not leave! Instead, press cancel and wait for the go-ahead to leave. (Firefox may not show the dialog if you use the back arrow.) Wait for thirty minutes before moving to the next step. Use this [link](http://phettest.colorado.edu/phet-io-website/root/metacog/request-data.html) to retrieve the data. Paste the provided URL (just the query parameter part) into the URL box, the ID into the Application ID (this will not be given in the issue, but you can ask the developer for it), and the email you want to receive the logs in into the email box. Nothing else needs to be entered. If you have the console open when you hit submit you will get an ID number you can use if something goes wrong with the retrieval. The email will take about 20 minutes. Make sure the `.gz` file is uncompressed. Use the playback link in the wrapper index to test the recording. [This](https://github.com/phetsims/phet-io/blob/master/doc/metacog.md) may be helpful.
 
 #### State Wrapper Test
 
@@ -516,11 +561,21 @@ button in the wrapper, not the “Screenshot” button in the simulation.
 * *How?* To test this wrapper, simply make sure you can interact with the simulation when it is active and
 cannot interact with the simulation when it is inactive. Animations should resume without “jumping.”
 
+#### Dif Wrapper Test
+
+* *What?* This is a wrapper that allows you to compare the differences between a previous build and the current build.
+* *How?* To test this wrapper you will need to test two different cases by entering a url into the box.  The first url should be for the wrapper currently being tested, and it should show no differences. The second url will be provided in the issue and should show some difference.
+
+#### Multi Wrapper Test
+
+* *What?* This wrapper demonstrates how to embed multiple PhET-iO simulations in the same page.
+* *How?* To test this wrapper, make sure the active toggle works on both sims. Make sure to property toggle has the expected effect based on its language for each.
+
 ### 4.4: Accessibility (a11y) Testing
 
 One of PhET’s goals is to make our simulations available to everyone. This, of course, includes people with disabilities. There are three features to unique to accessibility testing: keyboard navigation compatibility, screen reader compatibility, and sound effects (sonification). Keyboard navigation compatibility allows the user to play with the simulation using the keyboard, i.e. they don’t have to use the mouse. Keyboard navigation can be tested on any device with a physical keyboard and in any browser. Screen reader compatibility allows the user to hear a description of what is happening in the simulation. On Windows devices, we test the NVDA and JAWS screen readers. On macOS devices, we test the VoiceOver screen reader, which is installed by default. JAWS is tested on Chrome, NVDA is tested on Firefox, and VoiceOver is tested on Safari. To familiarize yourself with a screen reader, use the screen reader to read [this](https://bayes.colorado.edu/dev/html/jg-tests/reader-intro.html). In an issue for a test of a simulation with accessibility feature(s) you will find, among other things, a link to the simulation, perhaps a link to a testing matrix (if the test is an RC test), and a link to the a11y view. The a11y view, is a page with the simulation on the left and the description of the simulation in plain text (the parallel document object model or PDOM) on the right. Below the simulation are real-time alerts that will be announced by the screen reader.
 
-Please read through this [list of known a11y bugs](https://docs.google.com/document/d/1518zv6F0odExFsodShZxwTmWNQk3civuNwtQUR-rEBs/edit) before doing any testing.
+Please read through this [list of known a11y bugs](https://drive.google.com/open?id=12kTs-g-iKEIH1dyG7Q41_W_oNL4gUKbkW-IQgZjMUBw) before doing any testing.
 
 To test the accessibility features of a simulation, follow the steps below:
 1. Start the screen reader before you open a browser.
@@ -542,7 +597,7 @@ To test a screen reader, do the following:
 4. Start your screen reader.
 5. Make sure "audio ducking" is off in screen reader settings.
 6. Open the sim.
-7. Read everything in the simulation with the screen reader.
+7. Read everything in the simulation with the screen reader using keyboard nav.
 8. Make sure all possible alerts are given.
 9. Make sure all possible descriptions match the state of the simulation.
 10. Make sure the alerts and descriptions make sense.
@@ -559,10 +614,18 @@ The developers may occasionally ask you to test various parts of the website. Th
 
 The The offline website installers are (typically) built every Sunday morning. Test the offline website every Monday. To test the offline website, follow the steps below:
 
-1. Go to the ["Offline Access" page of the PhET website](https://phet.colorado.edu/en/offline-access).
+1. Go to whichever of the following links is appropriate for the test being done.
+  * https://phet.colorado.edu/installer/PhET-Installer_windows.exe
+  * https://phet.colorado.edu/installer/PhET-Installer_osx.zip
+  * https://phet.colorado.edu/installer/PhET-Installer_linux.bin
+  * https://phet.colorado.edu/installer/PhET-Installer-with-activities_windows.exe
+  * https://phet.colorado.edu/installer/PhET-Installer-with-activities_osx.zip
+  * https://phet.colorado.edu/installer/PhET-Installer-with-activities_linux.bin
+  * https://phet.colorado.edu/installer/PhET-Installer_cdrom.zip
+  * https://phet.colorado.edu/installer/PhET-Installer_dvdrom.zip
 2. Make sure the date on which the installer was built is correct, e.g. if you’re testing the simulation on a Monday, and the installer builder was built on Sunday morning, then the date should be Monday’s date minus one day.
 3. If this is not the case, then stop testing and inform the developer.
-4. Otherwise, make sure the file sizes aren’t too large or too small. As of 2018-03-23, the installer without activities is approximately 370 MB and the installer with activities is approximately 1300 MB. If these numbers are drastically different, then stop testing and inform the developer.
+4. Otherwise, make sure the file sizes aren’t too large or too small. As of 2019-05-05, the installer without activities is approximately 484 MB and the installer with activities is approximately 1700 MB. If these numbers are drastically different, then stop testing and inform the developer.
   * You should alternate between Windows and macOS on a weekly basis.
   * You should alternate between browsers on a weekly basis.
   * You should alternate between the installer without activities and the installer with activities on a weekly basis. That is, you should not test both in one week.
@@ -590,6 +653,8 @@ The The offline website installers are (typically) built every Sunday morning. T
 11. Reconnect to the internet and test applicable items in the above list again.
 
 You might encounter issues with Java simulations. If you are having issues with a `.jlnp` file and the developer asks you to check the permissions of the file, then open the file with a text editor and check the permissions. If you are having issues with a `.jar` file and the developer asks you to check the permissions, then use `7-Zip > Open archive > META > MANIFEST > Check permissions` to check the permissions.
+
+If you encounter problems installing a linux installer, it is possible that it is due to the installer being 32-bit and the computer being 64-bit.  If so, follow documentation found in [this issue](https://github.com/phetsims/installer-builder/issues/197).
 
 ### 4.7: Automated (Continuous) Testing
 
@@ -639,8 +704,8 @@ Memory leak testing is sometimes performed on simulations that are undergoing a 
 2. Open the simulation.
 3. Once the simulation has loaded, open development tools to the “Memory” tab.
 4. Take a heap snapshot.
-5. Append the URL with `?fuzzMouse`.
-6. Have a stopwatch ready for when you reload the simulation with the new query parameter, `?fuzzMouse`.
+5. Append the URL with `?fuzz`.
+6. Have a stopwatch ready for when you reload the simulation with the new query parameter, `?fuzz`.
 7. Reload the simulation.
 8. Once the simulation gets past the splash screen, start the stopwatch.
 9. Every minute, for 10 minutes, take a heap snapshot.
@@ -675,7 +740,7 @@ We have lots of old simulations that use Adobe Flash Player or Java. People stil
 14. Click the “OK” button.
 15. Wait for it to complete.
 16. Click the "OK" button. 
-17. Copy the URL from Git Bash and paste it into a browser.
+17. Copy the URL from Git Bash and paste it into a browser.  URL should look like `https://phet.colorado.edu/admin/deploy-translation?dir=`...
 18. Wait for it to load.
 19. Test the English version and the translated version of each simulation. (Make sure the strings look normal.)
 20. If the strings look normal, then press the "Publish Now" button.
@@ -698,13 +763,97 @@ Rosetta is the program we use to translate HTML5 simulations. A trusted translat
 
 #### Update Case
 
-A translator submits an update of an existing translation. Go to the Translations page and 
+A translator submits an update of an existing translation. Go to the Translations page and click the update button next to the corresponding language. Send the translator a thank-you email.
 
 #### Creates New Language Case
+
+Send this email:
+
+"Dear Translator,
+
+I've noticed that you recently started a Divehi (dv) translation of our website and wanted to check in with you to see if you have any questions about the process. Please let me know if you have any questions about how this works and of course please read the full instructions page prior to starting your translation:
+
+http://phet.colorado.edu/en/for-translators/website
+
+As I'm sure you've realized at this point translating the website is not a small task. We estimate it will probably take about 50 - 100 hours to fully make a website translation. Because of this, and because we will only provide one public translation per language, we encourage translators to collaborate on a translation for their language. We want translators to work together to move any partial translations to one "master" translation as only one translation will go public.
+
+Thank you for your efforts to make PhET sims available worldwide.
+
+Sincerely,
+
+PhET Help"
+
 #### Submits New Language Case
+
+First, check to see how many strings the new translation has. We generally only will publish translation that have more than 1000 strings translated.
+
+If it has more than 1000, make the translation visible. Make sure no one else is working on the translation. It would likely be better if approaches 2000.
+
+Otherwise tell the translator we don’t normally publish incomplete translations and to submit once they have translated more than 1000 strings:
+
+"Dear Translator,
+
+I've noticed that you recently started a Gujarati (gu) translation of our website and wanted to check in with you to see if you have any questions about the process. Please let me know if you have any questions about how this works and of course please read the full instructions page prior to starting your translation:
+
+http://phet.colorado.edu/en/for-translators/website
+
+As I'm sure you've realized at this point translating the website is not a small task. We estimate it will probably take about 50 - 100 hours to fully make a website translation. Because of this, and because we will only provide one public translation per language, we encourage translators to collaborate on a translation for their language. We want translators to work together to move any partial translations to one "master" translation as only one translation will go public.
+
+Also, we typically only publish translations once they reach at least 1000 strings because before that point they aren't completely usable. You do not need to submit your translation to save your work. All changes are automatically saved to our servers.
+
+Thank you for your efforts to make PhET sims available worldwide.
+
+Sincerely,
+
+PhET Help"
+
 #### Delete Case
+
+The translator creates or submits an English translation. This should never happen because our website is already in English. Delete the (en) copy they created. Be careful not to delete the original English for the website.
+
+Send this email:
+
+"Dear translator,
+
+I noticed that you recently started an English (en) translation of our website. Since our website is written in English, we will delete this translation. If you meant to create a translation in another language, please see here for instructions:
+
+http://phet.colorado.edu/en/for-translators/website
+
+Best,
+
+PhET Help"
+
 #### Created Copy Case
+
+The translator creates a copy an existing translation.
+
+Email them informing them of the existing translation:
+
+"Dear Translator,
+
+I've noticed that you recently started an Arabic (ar) translation of our website and wanted to check in with you to see if you have any questions about the process.  Please let me know if you have any questions about how this works and of course please read the full instructions page prior to starting your translation:
+
+http://phet.colorado.edu/en/for-translators/website
+
+As I'm sure you've realized at this point translating the website is not a small task.  We estimate it will probably take about 50 - 100 hours to fully make a website translation. Because of this, and because we will only provide one public translation per language, we encourage translators to collaborate on a translation for their language.  We want translators to work together to move any partial translations to one "master" translation as only one translation will go public.
+
+Since there are already multiple Arabic (ar) translations being worked on, I would encourage you to send a request to collaborate on the translation by clicking "request to collaborate". This will allow you to send an email to the translators with your email address, so they can contact you about collaboration.
+
+Thank you for your efforts to make PhET sims available worldwide.
+
+Sincerely,
+
+PhET Help"
+
 #### Submitted Clone Case
+
+The translator submits a clone of an existing translation.
+
+Email the translator letting them know that we already have a translation in that language (provide URL) and ask them to instead “Request Collaboration” on the existing translation.
+
+#### Other Possible Cases
+
+If you feel that a translation does not fit one of these cases for one reason or another, ask Katie. Oliver may also be able to help, especially if a decission about publishing needs to be made.
 
 ***
 
@@ -719,8 +868,14 @@ Every time we do a release candidate test, you have to make a testing matrix. To
 1. If the simulation hasn’t undergone a release candidate test, then you’ll need to create a new testing matrix. Go to Google Drive and then `PhET Files > PhET QA > Testing Matrices` to find example matrices. Make a copy of the correct testing matrix by clicking `File > Make a copy...`. Do not copy and paste the test matrix.
 2. Otherwise, create a new tab in the existing spreadsheet for the simulation for the release candidate test.
 3. Copy and paste URLs into the testing matrix.
-4. Do the “Yes” or “No” for Legends of Learning, Keyboard Navigation. and Screen Reader.
+4. Do the “Yes” or “No” for Legends of Learning, Keyboard Navigation, and Screen Reader.
 5. Edit the URLs in the GitHub issue.
+
+When Platforms are added or dropped the testing matrix needs to be updated to reflect the new support.  To do so, keep these things in mind:
+
+1. Many of the parts of the matrix depend on condition formatting and functions.
+2. Before making edits, make a copy of the old test matrix in case something goes wrong (by right clicking the sheet tab).
+3. Do some tests filling out the matrix to make sure everything adds up correctly.
 
 ### 6.2: PhET Test Maintenance
 
@@ -730,6 +885,12 @@ Here is a list of helpful commands:
 
 * `$ pm2 stop index-server.js`
 * `$ pm2 start index-server.js`
+* `$ pm2 logs`
+
+or
+
+* `$ pm2 stop index-server`
+* `$ pm2 start index-server`
 * `$ pm2 logs`
 
 ### 6.3: Website Administration
@@ -773,6 +934,6 @@ To get to the administrative page of the website, sign in and click the “Admin
 
 Please keep this book up-to-date so that it can be a useful resource!
 
-Use this [Google Document](https://docs.google.com/document/d/18gGQhZNzwEmtQmK3FXK25hu-RQ8lx-H-fVziCCI65Rg/edit) to record things that need to be added and to view dates for scheduled maintenance.
+Use this [Markdown File](https://github.com/phetsims/QA/blob/master/doc/qa-book-maintenance.md) to record things that need to be added and to view dates for scheduled maintenance.
 
 ***
